@@ -88,5 +88,5 @@ group :test do
   gem 'webmock', '~> 3.19'
   
   # Shoulda Matchers for additional testing helpers
-  gem 'shoulda-matchers', '~> 5.3'
+  gem 'shoulda-matchers', '~> 7.0'
 end
