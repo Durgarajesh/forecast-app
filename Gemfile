@@ -56,7 +56,7 @@ group :development, :test do
   gem 'debug', platforms: %i[ mri mingw x64_mingw ]
   
   # RSpec testing framework
-  gem 'rspec-rails', '~> 6.0'
+  gem 'rspec-rails', '~> 7.1'
   
   # Factory Bot for test data generation
   gem 'factory_bot_rails', '~> 6.2'
