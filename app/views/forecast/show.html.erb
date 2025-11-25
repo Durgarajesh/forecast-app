@@ -1,0 +1,131 @@
+<% content_for :title, "Weather Forecast - Results" %>
+
+<h1>🌤️ Weather Forecast</h1>
+<p class="subtitle">Forecast Details</p>
+
+<!-- Cache Status Indicator -->
+<div class="cache-indicator <%= @result.from_cache? ? 'cached' : 'fresh' %>">
+  <%= @result.from_cache? ? '📦 Cached Data' : '🔄 Fresh Data' %>
+  - <%= @result.cache_status %>
+</div>
+
+<!-- Main Weather Card -->
+<div class="weather-card">
+  <div class="location">
+    📍 <%= @result.geocoding.formatted_address %>
+  </div>
+  
+  <div class="current-temp">
+    <%= @result.weather.current_temperature %><%= @result.weather.units %>
+  </div>
+  
+  <div class="conditions">
+    <%= @result.weather.conditions %>
+  </div>
+  
+  <% if @result.weather.feels_like_temperature %>
+    <div style="opacity: 0.9; margin-bottom: 10px;">
+      Feels like <%= @result.weather.feels_like_temperature %><%= @result.weather.units %>
+    </div>
+  <% end %>
+  
+  <!-- Temperature Range -->
+  <% if @result.weather.high_temperature && @result.weather.low_temperature %>
+    <div class="temp-range">
+      <div class="temp-item">
+        <div class="temp-label">High</div>
+        <div class="temp-value">
+          <%= @result.weather.high_temperature %><%= @result.weather.units %>
+        </div>
+      </div>
+      <div class="temp-item">
+        <div class="temp-label">Low</div>
+        <div class="temp-value">
+          <%= @result.weather.low_temperature %><%= @result.weather.units %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<!-- Additional Weather Details -->
+<div class="weather-details">
+  <h2 style="margin-bottom: 15px; color: #333;">Additional Details</h2>
+  
+  <div class="detail-grid">
+    <% if @result.weather.humidity %>
+      <div class="detail-item">
+        <div class="detail-label">💧 Humidity</div>
+        <div class="detail-value"><%= @result.weather.humidity %>%</div>
+      </div>
+    <% end %>
+    
+    <% if @result.weather.wind_speed %>
+      <div class="detail-item">
+        <div class="detail-label">💨 Wind Speed</div>
+        <div class="detail-value"><%= @result.weather.wind_speed %> mph</div>
+      </div>
+    <% end %>
+    
+    <div class="detail-item">
+      <div class="detail-label">📮 ZIP Code</div>
+      <div class="detail-value"><%= @result.geocoding.zip_code %></div>
+    </div>
+    
+    <% if @result.weather.timestamp %>
+      <div class="detail-item">
+        <div class="detail-label">🕐 Updated</div>
+        <div class="detail-value" style="font-size: 1em;">
+          <%= @result.weather.timestamp.strftime('%I:%M %p') %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<!-- Location Information -->
+<div class="weather-details">
+  <h2 style="margin-bottom: 15px; color: #333;">Location Information</h2>
+  
+  <div class="detail-grid">
+    <% if @result.geocoding.city %>
+      <div class="detail-item">
+        <div class="detail-label">🏙️ City</div>
+        <div class="detail-value" style="font-size: 1.1em;"><%= @result.geocoding.city %></div>
+      </div>
+    <% end %>
+    
+    <% if @result.geocoding.state %>
+      <div class="detail-item">
+        <div class="detail-label">📍 State</div>
+        <div class="detail-value" style="font-size: 1.1em;"><%= @result.geocoding.state %></div>
+      </div>
+    <% end %>
+    
+    <% if @result.geocoding.country %>
+      <div class="detail-item">
+        <div class="detail-label">🌍 Country</div>
+        <div class="detail-value" style="font-size: 1.1em;"><%= @result.geocoding.country %></div>
+      </div>
+    <% end %>
+    
+    <div class="detail-item">
+      <div class="detail-label">🗺️ Coordinates</div>
+      <div class="detail-value" style="font-size: 0.9em;">
+        <%= @result.geocoding.latitude.round(4) %>, <%= @result.geocoding.longitude.round(4) %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Navigation -->
+<a href="<%= root_path %>" class="back-link">← Search Another Location</a>
+
+<div class="footer">
+  <p>
+    <small>
+      Data cached for 30 minutes per ZIP code for optimal performance.
+      <%= "Cache expires at #{(@result.weather.timestamp + 30.minutes).strftime('%I:%M %p')}" if @result.weather.timestamp %>
+    </small>
+  </p>
+</div>
