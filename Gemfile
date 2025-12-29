@@ -31,7 +31,7 @@ gem 'jbuilder'
 gem 'redis', '~> 5.0'
 
 # HTTP client for API calls
-gem 'httparty', '~> 0.21'
+gem 'httparty', '~> 0.24'
 
 # Use Kredis to get higher-level data types in Redis [https://github.com/rails/kredis]
 # gem 'kredis'
